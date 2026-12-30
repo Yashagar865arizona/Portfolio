@@ -1,28 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Space Portfolio</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/project-cards.css">
-    <link rel="stylesheet" href="css/tars.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <div id="nav-section"></div>
-    <div id="landing-section"></div>
-    <div id="about-section"></div>
-    <div id="tars-section"></div>
-    <div id="projects-section"></div>
-    <div id="contact-section"></div>
+<html lang="en" data-at="dig"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yash Agarwal, websites and AI chatbots</title>
+<link rel="canonical" href="https://yashagarwals.com/"><meta property="og:title" content="I buried seven websites here. Dig."><meta property="og:description" content="Websites and AI chatbots, designed and coded by Yash Agarwal."><meta property="og:image" content="https://yashagarwals.com/img/share.png"><meta property="og:url" content="https://yashagarwals.com/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="I design and code websites, and I build AI chatbots that answer your customers. Drive the digger and dig up seven of my websites.">
+<meta name="claude:search" content="Yash Agarwal's freelance site for websites and AI chatbots. Drive a 3D digger to dig up seven websites, try a sample chatbot, and see the price, the steps and an email address.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4ea5c'/%3E%3Cpath d='M8 7l8 11v7M24 7l-8 11' stroke='%23b5301c' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Mona+Sans:wght@500..750&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--sky:#b9c3ff;--earth:#7c1a0d;--top:37svh;--ink:#1c0b08}
+html{background:#b5301c}body{overflow-x:clip}
+body{color:var(--ink);font:500 18px/1.42 "Mona Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#stage{position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);overflow:hidden}
+[data-at=dig] #stage{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#sky{position:absolute;inset:0 0 auto;background:var(--sky);z-index:2;pointer-events:none}
+#hit{position:absolute;inset:var(--top) 0 0;z-index:5}[data-at=dig] #hit{touch-action:none}html:not([data-at=dig]) #hit{display:none}
+#soil{position:absolute;inset:0;width:100%;height:100%;z-index:3;transform-origin:20% 100%;pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.bar{position:absolute;z-index:7;inset:0 0 auto;padding:22px 36px;display:flex;gap:28px;font-weight:600;pointer-events:none}.bar>*{pointer-events:auto;padding:6px 0;margin:-6px 0}
+.bar .me{margin-right:auto;line-height:1.25}.bar small{display:block;font-size:inherit;font-weight:500}.bar a{text-decoration:none}.bar a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.bar button:hover,.foot button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+[data-at=open] .bar,[data-at=open] .me{color:var(--on)}
+#list{position:absolute;z-index:8;right:36px;bottom:88px;background:var(--ink);color:#fff;border-radius:18px;padding:12px;display:grid;font-weight:600;font-size:20px;min-width:230px}#list[hidden]{display:none}#list button{padding:9px 16px;border-radius:10px}#list button:hover{background:#ffffff22}
+.foot{position:absolute;z-index:6;inset:auto 36px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--sky);font-weight:600;pointer-events:none;transition:opacity .2s}
+.foot span{margin-right:auto}.foot .q{background:none!important;color:var(--sky)!important;padding:13px 4px!important}.foot button{pointer-events:auto;background:var(--sky);color:var(--ink);padding:13px 22px 14px;white-space:nowrap;border-radius:40px}
+html:not([data-at=dig]) .foot{opacity:0;visibility:hidden}
+.site{position:absolute;inset:0;background:var(--bg);color:var(--on);visibility:hidden;z-index:1}.site.on{visibility:visible}
+[data-at=dig] .site a,[data-at=dig] .site button{pointer-events:none;visibility:hidden}[data-at=dig] .site .shot{visibility:inherit}
+.s0{--bg:#c3ced6;--on:#10161c}.s1{--bg:#2a120a;--on:#ffd9c9}.s2{--bg:#081022;--on:#e6ecfb}.s3{--bg:#ffe600;--on:#1a1a1a}.s4{--bg:#123d2e;--on:#e4f0dd}.s5{--bg:#f4efe6;--on:#161310}.s6{--bg:#0f2a4a;--on:#eaf1fb}
+[data-at=open]:has(.s1.on){--on:#ffd9c9}[data-at=open]:has(.s2.on){--on:#e6ecfb}[data-at=open]:has(.s4.on){--on:#e4f0dd}[data-at=open]:has(.s6.on){--on:#eaf1fb}
+.shot{position:absolute;right:36px;top:50%;width:min(65vw,calc((100vh - 120px)*1.6));aspect-ratio:16/10;transform:translateY(-47%);display:block}
+.shot video,.shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:0 0;border-radius:6px;background:#0002;box-shadow:0 40px 90px -20px #0007}
+.cap{position:absolute;left:36px;bottom:34px;width:min(27vw,430px)}[data-at=dig] .cap{visibility:hidden}
+.cap h2{font-weight:700;font-size:clamp(38px,4.3vw,70px);line-height:.95;letter-spacing:-.05em}.cap p{margin:14px 0 22px}.cap .tag{margin:0 0 10px;opacity:.8}
+.do{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}.go,.next.go{display:inline-block;font-weight:650;text-decoration:none;padding:15px 24px 16px;border-radius:40px;background:var(--on);color:var(--bg);transition:transform .35s cubic-bezier(.2,1.7,.4,1)}.go:hover{transform:scale(1.05)}
+.next{font-weight:650;padding:12px 0}.next:not(.go){text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+@media(orientation:portrait),(max-width:700px){
+.bar{padding:18px 16px;gap:20px}.foot{inset:auto 16px 20px}.foot span{max-width:9em;line-height:1.25}#list{right:12px;left:12px;bottom:82px}
+.shot{left:14px;right:14px;width:auto;top:80px;bottom:286px;aspect-ratio:auto;transform:none}.cap{left:16px;right:16px;width:auto;bottom:0;height:274px}.cap h2{font-size:40px}.cap p{margin:9px 0 15px;font-size:17px;line-height:1.36;max-width:32em}.cap .tag{margin:0 0 5px}
+}
+@media(max-height:660px) and (orientation:landscape){.cap .tag{display:none}.cap p{font-size:16px;margin:10px 0 14px}.cap{bottom:22px}}
+[data-at=dig] .shot{left:0;right:0;top:var(--top);bottom:0;width:auto;aspect-ratio:auto;transform:none}[data-at=dig] .shot>*{border-radius:0;box-shadow:none}
 
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/tars.js"></script>
-    <script src="js/projects.js"></script>
-    <script src="js/aqi-ev.js"></script>
-    <script src="js/contact.js"></script>
-</body>
-</html>
+/* below ground: every section is a deeper layer */
+.lay{position:relative;padding:130px 36px 150px;color:var(--t);background:var(--b);margin-top:-22px;clip-path:polygon(0 14px,6% 5px,13% 16px,22% 7px,31% 19px,40% 6px,52% 15px,61% 3px,70% 17px,81% 8px,90% 18px,100% 6px,100% 100%,0 100%)}
+.lay h2{font:400 clamp(52px,11.4vw,190px)/.88 "Gasoek One",sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.lay h3{font-weight:700;font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em;line-height:1.12}
+.lead{font-size:clamp(23px,2.5vw,38px);line-height:1.22;letter-spacing:-.025em;font-weight:600;max-width:21em}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:60px 7vw;margin-top:64px;align-items:start}
+.get{list-style:none;padding:0;font-size:clamp(19px,1.5vw,23px);font-weight:600}.get li{padding:15px 0;border-top:2px solid currentColor}.get li:last-child{border-bottom:2px solid currentColor}
+.cost{margin-top:44px}.cost b{display:block;font:400 clamp(38px,5vw,80px)/1 "Gasoek One",sans-serif;margin-bottom:12px}.cost p{max-width:26em}
+.btn{display:inline-block;margin-top:28px;background:var(--t);color:var(--b);font-weight:650;text-decoration:none;padding:16px 26px 17px;border-radius:40px;transition:transform .35s cubic-bezier(.2,1.7,.4,1)}.btn:hover{transform:scale(1.05)}
+#say{--b:#7c1a0d;--t:#b9c3ff}#websites{--b:#0b5a57;--t:#ffb8a3}#ai{--b:#2338d6;--t:#ffc2b5}#how{--b:#4a1546;--t:#a9dcc0}#contact{--b:#c4ea5c;--t:#7c1a0d;padding-bottom:30px}
+#say{padding:62px 36px 130px}#say p{font-size:clamp(34px,5.6vw,92px);line-height:1.02;letter-spacing:-.045em;font-weight:700;max-width:14em;text-wrap:balance}
+.bot{background:#fff0a8;color:#1b1446;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.bot header{padding:18px 22px 14px;font-weight:700;font-size:20px;letter-spacing:-.02em}.bot header small{display:block;font-size:16px;font-weight:500;letter-spacing:0}
+#log{flex:1;overflow-y:auto;padding:8px 18px 14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+#log p{max-width:84%;padding:11px 15px 12px;border-radius:16px;background:#fff;line-height:1.34;width:fit-content}#log .u{align-self:flex-end;background:#2338d6;color:#fff}
+.ask{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}.ask button{border:2px solid #1b1446;border-radius:30px;padding:7px 14px 8px;font-weight:600;font-size:16px}.ask button:hover{background:#1b1446;color:#fff0a8}
+.bot form{display:flex;gap:8px;padding:0 14px 14px}.bot input{flex:1;min-width:0;font:inherit;font-size:17px;border:2px solid #1b1446;border-radius:30px;padding:11px 18px;background:#fff;color:inherit}.bot input::placeholder{color:#5d5780}.bot form button{background:#1b1446;color:#fff0a8;border-radius:30px;padding:11px 20px;font-weight:650}
+.note{margin-top:16px;font-size:17px;max-width:32em}
+.built{margin-top:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}.built>div{border-top:2px solid currentColor;padding-top:18px}.built p{margin-top:10px;max-width:24em}
+.steps{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;list-style:none;padding:0}.steps p{margin-top:12px;font-size:clamp(18px,1.4vw,21px);max-width:22em}
+.mail{display:inline-block;margin-top:44px;font-weight:650;font-size:clamp(20px,3.4vw,52px);letter-spacing:-.035em;text-underline-offset:.14em;text-decoration-thickness:.06em}
+.picks{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:10px}.picks button{font-weight:650;padding:12px 8px;margin-top:28px}
+.fine{margin-top:90px;display:flex;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;font-size:16px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:860px){.lay{padding:88px 16px 110px}#say{padding:50px 16px 90px}.two,.built,.steps{grid-template-columns:1fr;gap:44px}.two{margin-top:36px}.built,.steps{margin-top:56px;gap:34px}.lay h2{font-size:15.6vw}.bot{height:540px;margin:0 -4px}#contact{padding-bottom:24px}.fine{margin-top:64px}
+.bar a:nth-of-type(1),.bar a:nth-of-type(2){display:none}.foot .q{display:none}}
+</style></head><body><h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Yash Agarwal builds websites and AI chatbots. Seven websites are buried here. Dig.</h1>
+<main id="stage">
+<section class="site s0" aria-label="Deepbed"><a class="shot" href="work/quarry.html" aria-label="Open Deepbed"><video muted loop playsinline preload="none" data-poster="film/w-quarry.webp" src="film/w-quarry.mp4"></video></a>
+<div class="cap"><p class="tag">Invented stone quarry</p><h2>Deepbed</h2><p>You scroll down through the ground and a ruler counts the metres. Rub a slab and it wets, so you see the colour it goes in the rain.</p><div class="do"><a class="go" href="work/quarry.html">Open the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s1" aria-label="Hole Numbers"><a class="shot" href="work/diggers.html" aria-label="Open Hole Numbers"><video muted loop playsinline preload="none" data-poster="film/w-diggers.webp" src="film/w-diggers.mp4"></video></a>
+<div class="cap"><p class="tag">Invented digger hire</p><h2>Hole Numbers</h2><p>It starts from the hole, not the machine. Drag it as deep as you need and the right digger turns up, to scale, with its price.</p><div class="do"><a class="go" href="work/diggers.html">Open the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s2" aria-label="Little Dark"><a class="shot" href="work/cabins.html" aria-label="Open Little Dark"><video muted loop playsinline preload="none" data-poster="film/w-cabins.webp" src="film/w-cabins.mp4"></video></a>
+<div class="cap"><p class="tag">Invented cabins on a moor</p><h2>Little Dark</h2><p>One slider runs the day from mist to stars. Then you book by how much moon there is, because dark is what they sell.</p><div class="do"><a class="go" href="work/cabins.html">Open the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s3" aria-label="Meltpoint"><a class="shot" href="work/lollies.html" aria-label="Open Meltpoint"><video muted loop playsinline preload="none" data-poster="film/w-lollies.webp" src="film/w-lollies.mp4"></video></a>
+<div class="cap"><p class="tag">Invented ice lollies</p><h2>Meltpoint</h2><p>Set the temperature outside. The flavour, the colours and the state of the lolly all follow it.</p><div class="do"><a class="go" href="work/lollies.html">Open the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s4" aria-label="Pin &amp; Tail"><a class="shot" href="work/joinery.html" aria-label="Open Pin &amp; Tail"><video muted loop playsinline preload="none" data-poster="film/w-joinery.webp" src="film/w-joinery.mp4"></video></a>
+<div class="cap"><p class="tag">Invented joiners</p><h2>Pin &amp; Tail</h2><p>Opens on a dovetail in live 3D. Turn it round, then scroll and it slides shut.</p><div class="do"><a class="go" href="work/joinery.html">Open the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s5" aria-label="Sonarwork"><a class="shot" href="https://sonarwork.com" target="_blank" rel="noopener" aria-label="Visit sonarwork.com"><img src="img/sw-home.webp" alt="Sonarwork homepage" loading="lazy"></a>
+<div class="cap"><p class="tag">Real, my own project</p><h2>Sonarwork</h2><p>Software for engineering managers. It tells them when something changes for someone on their team. I built the site, the app and the AI in it.</p><div class="do"><a class="go" href="https://sonarwork.com" target="_blank" rel="noopener">Visit the site</a><button class="next">Next hole</button></div></div></section>
+<section class="site s6" aria-label="Cordial"><div class="shot"><img src="img/cd-process.webp" alt="Cordial, how it works page" loading="lazy"></div>
+<div class="cap"><p class="tag">Real, my own project</p><h2>Cordial</h2><p>A site for a recruitment firm that places finance and engineering people from India with companies in London and New York.</p><div class="do"><a class="go" href="#websites">That's all seven</a></div></div></section>
+<div id="sky"></div><div id="hit"></div><canvas id="soil" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
+<header class="bar"><span class="me">Yash Agarwal<small>Websites and AI chatbots</small></span><a href="#websites">Websites</a><a href="#ai">AI chatbots</a><a href="#contact">Contact</a></header>
+<nav id="list" hidden><button>Deepbed</button><button>Hole Numbers</button><button>Little Dark</button><button>Meltpoint</button><button>Pin &amp; Tail</button><button>Sonarwork</button><button>Cordial</button></nav>
+<div class="foot"><span></span><button id="all" class="q" aria-expanded="false" aria-controls="list">List all seven</button><button id="auto">Dig it for me</button></div>
+</main>
+<section class="lay" id="say"><p>I'm Yash. I build websites, and AI chatbots that answer your customers.</p></section>
+<section class="lay" id="websites"><h2>Websites</h2><div class="two"><div><p class="lead">Drawn for your business from a blank page, so it doesn't look like the one down the road.</p>
+<div class="cost"><b>$2,000 to $2,500</b><p>For a full website. You pay half to start and half when it's finished.</p></div><a class="btn" href="mailto:yash.agarwal.jobs@gmail.com?subject=I%20need%20a%20website">I need a website</a></div>
+<ul class="get"><li>Design and code, both done by me</li><li>Built for phones first, then bigger screens</li><li>Your words tidied up so people get the point</li><li>A form, a booking link or a button that calls you</li><li>Page titles and descriptions set up for Google</li><li>WordPress, Wix or Shopify if you already use one</li></ul></div></section>
+<section class="lay" id="ai"><h2>AI chatbots</h2><div class="two"><div><p class="lead">It answers from your own prices, pages and documents. When it isn't sure, it takes a name and number and passes them to you.</p>
+<p class="note" style="font-size:clamp(18px,1.4vw,21px);margin-top:28px">It can sit on your website, or in WhatsApp or Slack. I also do other AI work: sorting emails, pulling details out of documents, and searching your own files.</p>
+<div class="cost"><p>There's no set price, because every bot is different. Tell me what it should do and I'll quote it.</p></div><a class="btn" href="mailto:yash.agarwal.jobs@gmail.com?subject=I%20need%20a%20chatbot">I need a chatbot</a></div>
+<div><div class="bot"><header>Hole Numbers<small>Sample bot for an invented digger hire firm</small></header><div id="log" aria-live="polite"></div><div class="ask"><button>I need a hole 3 metres deep</button><button>Do you deliver?</button><button>Will it fit my gate?</button></div><form id="bot"><input aria-label="Your question" placeholder="Ask it something" maxlength="160" autocomplete="off"><button>Send</button></form></div>
+<p class="note">This sample follows fixed rules, so it only knows about diggers. A real one runs on an AI model and knows your business.</p></div></div>
+<div class="built"><div><h3>AI that writes a weekly brief</h3><p>In Sonarwork. It reads what changed on a team and writes to the manager. If a number doesn't match the data, it isn't sent.</p></div><div><h3>A mentor bot for students</h3><p>It talks through careers and projects, and keeps track of what was said before.</p></div><div><h3>A question box for team data</h3><p>You ask about your team in plain words, and it answers from the company's own records.</p></div></div><p class="note">All three are my own projects.</p></section>
+<section class="lay" id="how"><h2>How it goes</h2><ol class="steps"><li><h3>You tell me what you need</h3><p>A few lines by email is enough. I reply with questions and a price.</p></li><li><h3>You see it early</h3><p>You pay half and I start. I show you the first page or the first answers before I build the rest.</p></li><li><h3>It goes live</h3><p>You check it, I fix what's wrong, you pay the other half, and it goes on your address.</p></li></ol></section>
+<section class="lay" id="contact"><h2>What are you making?</h2><a class="mail" href="mailto:yash.agarwal.jobs@gmail.com">yash.agarwal.jobs@gmail.com</a><div class="picks"><a class="btn" href="mailto:yash.agarwal.jobs@gmail.com?subject=I%20need%20a%20website">I need a website</a><a class="btn" href="mailto:yash.agarwal.jobs@gmail.com?subject=I%20need%20a%20chatbot">I need a chatbot</a><button id="copy">Copy address</button></div>
+<div class="fine"><span>Yash Agarwal, Kolkata, India</span><span>Digger modelled in Blender. Photographs and film in the invented sites are AI generated.</span></div></section>
+<script src="lib/dig.js"></script><script src="lib/bot.js"></script></body></html>

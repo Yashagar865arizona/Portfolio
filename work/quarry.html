@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deepbed, a concept site</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#0c0d0e;color:#fff;font:500 18px/1.45 Barlow,sans-serif;-webkit-font-smoothing:antialiased}
+section{position:relative;overflow:hidden;background-size:cover;background-position:center;padding-left:132px}
+.big{font:900 min(33vw,88vh)/.72 "Big Shoulders Display",sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+.hero{height:100svh;min-height:560px;background-image:linear-gradient(#0a121a22,#0a121a00 40%,#0a121a99),url(../img/face.webp);display:flex;flex-direction:column;justify-content:space-between;padding-right:36px;padding-top:30px;padding-bottom:4.5vh}
+.hero .row{display:flex;justify-content:space-between;gap:30px;text-shadow:0 1px 14px #0008}.hero a,footer a{color:#fff}
+.hero .big{mix-blend-mode:overlay;color:#fff;font-size:min(29.6vw,96vh);margin-left:-.03em;white-space:nowrap}
+.hero .wrap{position:relative}.hero .big+.big{position:absolute;inset:auto auto 0 0;mix-blend-mode:normal;opacity:.72}
+.soil{height:62vh;background-image:url(../img/soil.webp);background-position:top}
+.soil p{position:absolute;left:132px;bottom:44px;font:900 clamp(38px,5.4vw,84px)/.9 "Big Shoulders Display";text-transform:uppercase;max-width:9em;text-shadow:0 2px 30px #0009}
+.bed{height:112vh;min-height:720px;padding-right:36px;display:flex;flex-direction:column;justify-content:space-between;padding-top:7vh;padding-bottom:7vh;cursor:crosshair;touch-action:pan-y}
+.bed canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bed>*:not(canvas){position:relative;pointer-events:none}.bed a{pointer-events:auto}
+.bed h2{font:900 min(25vw,70vh)/.76 "Big Shoulders Display";text-transform:uppercase;letter-spacing:-.02em;margin-left:-.03em}
+.bed dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;font-size:19px;border-top:3px solid;padding-top:16px;margin-top:4vh}
+.bed dt{opacity:.7}.bed dd{margin:2px 0 0;font-weight:600}
+.bed .hint{align-self:flex-end;font-weight:600}
+#buff{background-image:url(../img/buff.webp);color:#2c2012}#blue{background-image:url(../img/blue.webp);color:#fff}#blue h2{color:#10161d}#blue dl,#blue .hint{color:#0d1218}
+#black{background-image:url(../img/black.webp)}
+.gauge{position:fixed;left:0;top:0;bottom:0;width:96px;background:#ff4a1c;color:#160501;z-index:5;overflow:hidden}
+.gauge svg{position:absolute;left:0;top:50%;width:96px;overflow:visible}
+.gauge b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#160501;color:#ff4a1c;font:900 36px/1 "Big Shoulders Display";padding:9px 0 9px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{padding:9vh 36px 5vh 132px;background:#0c0d0e;display:grid;gap:7vh}
+footer h3{font:900 clamp(50px,9vw,150px)/.86 "Big Shoulders Display";text-transform:uppercase;max-width:8em}footer div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:#a9adb2}
+@media(max-width:760px){section,.soil p{padding-left:78px}.soil p{left:0;right:16px}.gauge{width:58px}.gauge b{font-size:23px;padding-left:4px}.bed{padding-right:16px;height:100svh}.bed dl{grid-template-columns:1fr 1fr;gap:16px;font-size:17px}.hero{padding-right:16px}.hero .row span+span{display:none}.hero .big{font-size:26vw}footer{padding-left:78px;padding-right:16px}.bed h2{font-size:33vw}}
+</style></head><body>
+<aside class="gauge" aria-hidden="true"><svg id="g"></svg><b id="n">0.0m</b></aside>
+<section class="hero" data-d="-4"><div class="row"><span>Limestone quarry and saw shed</span><span>Scroll down. The stone gets older.</span></div><div class="wrap"><div class="big">Deepbed</div><div class="big" aria-hidden="true">Deepbed</div></div></section>
+<section class="soil" data-d="0"><p>Three metres of nothing useful.</p></section>
+<section class="bed" id="buff" data-d="3" data-t="buff-wet"><p class="hint">Rub the stone to wet it</p><div><h2>Buff</h2><dl><div><dt>Lies at</dt><dd>3 to 9 metres</dd></div><div><dt>Good for</dt><dd>Sills, quoins, garden walls</dd></div><div><dt>Biggest block</dt><dd>1.8 × 0.9 × 0.6 m</dd></div><div><dt>Finish</dt><dd>Sawn, honed, tumbled</dd></div></dl></div></section>
+<section class="bed" id="blue" data-d="9" data-t="blue-wet"><p class="hint">Goes near black in the rain</p><div><h2>Blue</h2><dl><div><dt>Lies at</dt><dd>9 to 19 metres</dd></div><div><dt>Good for</dt><dd>Paving, steps, hearths</dd></div><div><dt>Biggest block</dt><dd>2.7 × 1.4 × 1.1 m</dd></div><div><dt>Finish</dt><dd>Honed, flamed, bush hammered</dd></div></dl></div></section>
+<section class="bed" id="black" data-d="19" data-t="black-wet"><p class="hint">Polishes like still water</p><div><h2>Black</h2><dl><div><dt>Lies at</dt><dd>19 to 26 metres</dd></div><div><dt>Good for</dt><dd>Worktops, fireplaces, lettering</dd></div><div><dt>Biggest block</dt><dd>2.1 × 1.1 × 0.8 m</dd></div><div><dt>Finish</dt><dd>Polished, honed</dd></div></dl></div></section>
+<footer data-d="26"><h3>Take a piece home first.</h3><div><span>Deepbed is an invented quarry.</span><a href="../index.html">Concept by Yash Agarwal</a></div></footer>
+<script>
+const g=document.getElementById('g'),n=document.getElementById('n'),secs=[...document.querySelectorAll('[data-d]')],P=74;
+let h='';for(let i=-60;i<=320;i++){const y=i*P/10,big=i%10==0,mid=i%5==0;h+=`<path d="M96 ${y}h-${big?44:mid?28:14}" stroke="#160501" stroke-width="${big?3:1.5}"/>`;if(big)h+=`<text x="10" y="${y+9}" font-family="Big Shoulders Display" font-weight="900" font-size="26" fill="#160501">${i/10}</text>`}g.innerHTML=h;
+function depth(){const y=scrollY+innerHeight/2;for(let i=0;i<secs.length;i++){const e=secs[i],a=e.offsetTop,b=a+e.offsetHeight,d0=+e.dataset.d,d1=secs[i+1]?+secs[i+1].dataset.d:26.4;if(y<b||!secs[i+1])return d0+(d1-d0)*Math.min(1,(y-a)/(b-a))}}
+const w0=()=>g.style.transform=`translateY(${-d*P}px) scaleX(${innerWidth<760?.6:1})`;let d=0;
+function up(){d=depth();n.textContent=Math.max(0,d).toFixed(1)+' m';g.style.transformOrigin='0 0';w0()}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+document.querySelectorAll('.bed').forEach(b=>{const c=document.createElement('canvas');b.prepend(c);const x=c.getContext('2d'),m=document.createElement('canvas'),mx=m.getContext('2d'),img=new Image();img.src=`../img/${b.dataset.t}.webp`;let on=0,run=false;
+ function size(){c.width=m.width=b.clientWidth/1.5;c.height=m.height=b.clientHeight/1.5}size();addEventListener('resize',size);
+ let px,py;function rub(X,Y){const s=c.width/b.clientWidth;X*=s;Y*=s;if(px==null){px=X;py=Y}const L=Math.hypot(X-px,Y-py),k=Math.max(1,L/16|0);for(let i=1;i<=k;i++){const a=px+(X-px)*i/k,e=py+(Y-py)*i/k,R=c.width<400?60:110,q=mx.createRadialGradient(a,e,0,a,e,R);q.addColorStop(0,'rgba(0,0,0,.5)');q.addColorStop(.6,'rgba(0,0,0,.28)');q.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=q;mx.fillRect(a-R,e-R,R*2,R*2)}px=X;py=Y;on=260;if(!run){run=true;tick()}}
+ function paint(){x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);if(!img.width)return;const r=Math.max(c.width/img.width,c.height/img.height),w=img.width*r,hh=img.height*r;x.drawImage(img,(c.width-w)/2,(c.height-hh)/2,w,hh);x.globalCompositeOperation='destination-in';x.drawImage(m,0,0)}
+ function tick(){mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.012)';mx.fillRect(0,0,m.width,m.height);mx.globalCompositeOperation='source-over';paint();if(--on>0)requestAnimationFrame(tick);else{run=false;mx.clearRect(0,0,m.width,m.height);x.clearRect(0,0,c.width,c.height)}}
+ b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();rub(e.clientX-q.left,e.clientY-q.top)});b.addEventListener('pointerleave',()=>px=null);b.__rub=rub;let seen=false;new IntersectionObserver(([e])=>{if(!e.isIntersecting||seen||window.__film)return;seen=true;let k=0;const W=b.clientWidth,H=b.clientHeight,go=()=>{k+=.014;rub(W*(.15+.75*k),H*(.36+.13*Math.sin(k*9)));if(k<1)requestAnimationFrame(go);else px=null};go()},{threshold:.55}).observe(b)});
+</script></body></html>

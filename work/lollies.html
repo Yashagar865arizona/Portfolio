@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meltpoint, a concept site</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 19px/1.35 Outfit,sans-serif;-webkit-font-smoothing:antialiased;color:var(--i)}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--b);color:var(--i)}
+.num{position:absolute;inset:0;display:grid;place-items:center;font:400 min(54vw,104vh)/.7 "Bagel Fat One",sans-serif;letter-spacing:-.05em;color:var(--n);padding-bottom:7vh;user-select:none;font-variant-numeric:tabular-nums}
+.num span{display:flex;gap:min(13vw,25vh)}.num i{font-style:normal}
+#l{position:absolute;left:50%;top:50%;height:92vh;transform:translate(-50%,-49%);overflow:visible}
+.top{position:absolute;left:40px;right:40px;top:26px;display:flex;justify-content:space-between;font-weight:600;font-size:20px}
+.top b{font:400 30px/1 "Bagel Fat One"}
+.fl{position:absolute;left:40px;bottom:104px;font:400 clamp(40px,5.2vw,82px)/.9 "Bagel Fat One";max-width:5.2em;letter-spacing:-.02em}
+.sy{position:absolute;right:40px;bottom:108px;max-width:15em;font-size:clamp(18px,1.6vw,24px)}
+.ctl{position:absolute;left:40px;right:40px;bottom:24px}
+input{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;margin:0;display:block;cursor:grab}
+input::-webkit-slider-runnable-track{height:20px;border-radius:10px;background:linear-gradient(90deg,var(--i) var(--p),var(--n) var(--p))}input::-moz-range-track{height:20px;border-radius:10px;background:linear-gradient(90deg,var(--i) var(--p),var(--n) var(--p))}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;border-radius:50%;background:var(--i);margin-top:-18px;border:0}input::-moz-range-thumb{width:56px;height:56px;border-radius:50%;background:var(--i);border:0}
+input:focus-visible{outline:3px solid var(--i);outline-offset:4px;border-radius:30px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);min-height:96vh}
+.row button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--b);color:var(--i);padding:34px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.row button svg{height:52vh;margin:0 auto;display:block;overflow:visible;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}.row button:hover svg{transform:translateY(-24px) rotate(-5deg)}
+.row button:focus-visible{outline:4px solid var(--i);outline-offset:-10px}
+.row h2{font:400 clamp(26px,2.7vw,42px)/.95 "Bagel Fat One"}.row p{margin-top:8px}
+footer{background:#fff;color:#444;padding:26px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:17px}footer a{color:#000}
+@media(max-width:760px){.top{left:20px;right:20px;top:18px}.top span{display:none}.num{font-size:74vw;padding-bottom:20vh}.num span{gap:3vw}#l{height:62vh;top:43%}.fl{left:20px;bottom:150px;font-size:13vw}.sy{left:20px;right:20px;bottom:92px;font-size:17px;max-width:none}.ctl{left:20px;right:20px;bottom:18px}.row{grid-template-columns:1fr}.row button{flex-direction:row;align-items:center;padding:22px 20px}.row button svg{height:210px;margin:0}.row p{max-width:11em}footer{padding:22px 20px}}
+</style></head><body>
+<section class="stage" id="s"><div class="num" aria-hidden="true"><span><i id="d1"></i><i id="d2"></i></span></div><svg id="l" viewBox="-190 -60 380 760" role="img" aria-label="An ice lolly that melts as the temperature rises"></svg>
+<div class="top"><b>Meltpoint</b><span>Ice lollies picked by the weather</span></div>
+<h1 class="fl" id="f" aria-live="polite"></h1><p class="sy" id="y"></p>
+<div class="ctl"><input id="r" type="range" min="100" max="399" aria-label="Temperature outside"></div></section>
+<section class="row" id="row"></section>
+<footer><span>Meltpoint is an invented brand.</span><a href="../index.html">Concept by Yash Agarwal</a></footer>
+<script>
+const F=[{t:12,n:'Rhubarb & ginger',b:'#ffd3dc',m:'#ffb0c1',i:'#8c0f35',a:'#f2577d',z:'#c81f4e',y:'Coat weather. This one is warm at the back of the throat.'},
+{t:19,n:'Pear & elderflower',b:'#e6f7a8',m:'#cdea6b',i:'#1f5a1c',a:'#a5d63a',z:'#67a516',y:'Sun with a breeze. Sit on the good side of the street.'},
+{t:25,n:'Blood orange',b:'#ffb27a',m:'#ff9350',i:'#7a1500',a:'#ff4b1f',z:'#c71f00',y:'Shirt sleeves. Eat from the bottom, you have about nine minutes.'},
+{t:31,n:'Watermelon & salt',b:'#ff5d73',m:'#ff8191',i:'#fff4e6',a:'#0c8f5a',z:'#056240',y:'Properly hot. The salt is not a mistake.'},
+{t:37,n:'Just lemon. Run.',b:'#ffe600',m:'#fff27a',i:'#1a1a1a',a:'#fffbe0',z:'#e8cf2a',y:'It is melting while you read this.'}];
+const S=document.getElementById('s'),r=document.getElementById('r'),$=i=>document.getElementById(i);
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,f)=>{a=hx(a);b=hx(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f))})`};
+function lolly(m,a,z,id,t=0){const w=128,top=0,bt=430-m*36,dr=[.35,1,.5,.78,.22],L=dr.map((v,i)=>12+m*m*210*v+(m>.1?Math.sin(t*2+i*2)*4*m:0)),dw=w*2/5;
+ let p=`M${-w} ${bt-10}V${top+w}A${w} ${w} 0 0 1 ${w} ${top+w}V${bt-10}`;
+ for(let i=4;i>=0;i--){const x0=-w+dw*(i+1),x1=-w+dw*i,y=bt+L[i],R=dw*.36,cx=(x0+x1)/2;p+=`C${x0} ${bt+8} ${cx+R} ${bt+2} ${cx+R} ${Math.max(bt+6,y-R)}A${R} ${R} 0 0 1 ${cx-R} ${Math.max(bt+6,y-R)}C${cx-R} ${bt+2} ${x1} ${bt+8} ${x1} ${bt-10}`}
+ p+='z';let drop='';if(m>.12)for(let i=0;i<3;i++){const q=(t*.55+i*.37)%1,k=[1,3,2][i],x=-w+dw*(k+.5),y=bt+L[k]+q*q*420;drop+=`<path transform="translate(${x} ${y}) scale(${(.5+m*.6)*(1-q*.2)})" d="M0 -22C8 -8 13 -2 13 6A13 13 0 0 1 -13 6C-13 -2 -8 -8 0 -22z" fill="${z}"/>`}
+ const fr=Math.max(0,1-m*3.2);
+ return`<defs><linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="${z}"/><stop offset=".2" stop-color="${a}"/><stop offset=".72" stop-color="${a}"/><stop offset="1" stop-color="${z}"/></linearGradient><clipPath id="k${id}"><path d="${p}"/></clipPath></defs>
+ <rect x="-23" y="${bt-30}" width="46" height="250" rx="23" fill="#e9bd83"/><rect x="-23" y="${bt-30}" width="14" height="250" rx="7" fill="#cf9b5b"/>${drop}
+ <path d="${p}" fill="url(#g${id})"/><g clip-path="url(#k${id})">
+ ${[-46,46].map(x=>`<rect x="${x-19}" y="92" width="38" height="${bt-150}" rx="19" fill="${z}" opacity=".55"/><rect x="${x-10}" y="96" width="29" height="${bt-158}" rx="14" fill="${a}"/>`).join('')}
+ <path d="M-104 ${bt-90}V128A104 104 0 0 1 -58 42" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".75"/><circle cx="-34" cy="28" r="8" fill="#fff" opacity=".75"/>
+ ${fr?`<g opacity="${fr}">${[...Array(60)].map((_,i)=>`<circle cx="${Math.sin(i*91)*120}" cy="${(Math.sin(i*47)*.5+.5)*bt}" r="${2+3*(Math.sin(i*13)*.5+.5)}" fill="#fff" opacity=".7"/>`).join('')}</g>`:''}</g>`}
+let v=.55,t=0;
+function draw(){const T=10+v*29.9;let i=0;while(i<3&&T>F[i+1].t)i++;let f=Math.max(0,Math.min(1,(T-F[i].t)/(F[i+1].t-F[i].t)));f=Math.max(0,Math.min(1,(f-.46)/.08));f=f*f*(3-2*f);const A=F[i],B=F[i+1],n=f<.5?A:B,C=k=>mix(A[k],B[k],f);
+ S.style.cssText=`--b:${C('b')};--n:${C('m')};--i:${n.i};--p:${v*100}%`;const s=String(Math.floor(T));$('d1').textContent=s[0];$('d2').textContent=s[1];if($('f').textContent!==n.n){$('f').textContent=n.n;$('y').textContent=n.y}
+ $('l').innerHTML=lolly(Math.pow(v,1.3),n.a,n.z,'m',t)}
+r.oninput=()=>{v=(r.value-100)/299;draw()};let manual=false;window.__set=(x,tt)=>{manual=true;v=x;t=tt||0;r.value=100+x*299;draw()};
+r.value=100+v*299;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let p0=0;function loop(n){if(manual)return;if(n-p0>30){t+=(n-p0)/1000;p0=n;if(scrollY<innerHeight)draw()}requestAnimationFrame(loop)}draw();if(!still)requestAnimationFrame(n=>{p0=n;loop(n)});
+$('row').innerHTML=F.map((x,i)=>`<button data-i="${i}" style="--b:${x.b};--i:${x.i}"><svg viewBox="-140 -10 280 640" aria-hidden="true">${lolly(.12+i*.1,x.a,x.z,'r'+i,0)}</svg><div><h2>${x.n}</h2><p>Best at ${x.t} degrees</p></div></button>`).join('');
+$('row').onclick=e=>{const b=e.target.closest('button');if(b){v=(F[b.dataset.i].t-10)/29.9;r.value=100+v*299;draw();scrollTo({top:0,behavior:'smooth'})}};
+</script></body></html>

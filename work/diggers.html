@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hole Numbers, a concept site</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rethink+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#2a120a;color:#fff;font:500 18px/1.4 "Rethink Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#ff5b22;touch-action:none;cursor:ns-resize}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;left:40px;right:40px;top:26px;display:flex;justify-content:space-between;color:#2a120a;font-weight:700}
+h1{position:absolute;left:38px;top:calc(48% - 3.05em);font:400 min(7.2vw,13vh)/.98 "Dela Gothic One",sans-serif;color:#2a120a;letter-spacing:-.03em;pointer-events:none}
+.info{position:absolute;left:40px;top:calc(48% + 42px);width:min(30vw,430px);pointer-events:none}
+.info h2{font:400 clamp(26px,2.9vw,44px)/1.08 "Dela Gothic One";letter-spacing:-.02em;color:#ffd9c9}
+.info p{margin-top:14px;color:#e9bba8}
+.price{font:400 clamp(26px,2.9vw,44px)/1 "Dela Gothic One"!important;color:#fff!important;margin-top:22px!important}
+.ctl{position:absolute;left:40px;bottom:34px;width:min(30vw,430px)}
+.ctl label{display:block;margin-bottom:8px}
+input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;display:block}
+input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#5b2b1b}input::-moz-range-track{height:12px;border-radius:6px;background:#5b2b1b}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:#ff5b22;margin-top:-16px;border:0}input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#ff5b22;border:0}
+input:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:24px}
+.yard{padding:12vh 40px 8vh;background:#fff;color:#2a120a}
+.yard h2{font:400 clamp(34px,5vw,76px)/1 "Dela Gothic One";letter-spacing:-.03em;max-width:12em}
+.yard table{width:100%;border-collapse:collapse;margin-top:6vh;font-size:clamp(16px,1.5vw,21px)}
+.yard th{text-align:left;font-weight:500;color:#8d6a5d;padding:0 12px 12px 0}.yard td{border-top:3px solid #2a120a;padding:18px 12px 18px 0;font-variant-numeric:tabular-nums}
+.yard td:first-child{font-weight:700}.yard tr[data-i]{cursor:pointer}.yard tr[data-i]:hover td{background:#ff5b22}
+.yard svg{height:70px;display:block}
+footer{background:#fff;color:#8d6a5d;padding:0 40px 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:#2a120a}
+@media(max-width:760px){.top{left:20px;right:20px;top:18px}.top span+span{display:none}h1{left:18px;top:60px;font-size:13.4vw}.info{left:20px;right:20px;width:auto;top:auto;bottom:112px}.info p{margin-top:6px;font-size:16px}.price{margin-top:10px!important}.ctl{left:20px;right:20px;width:auto;bottom:16px}.yard{padding:80px 20px}.yard .w{display:none}footer{padding:0 20px 24px}}
+</style></head><body>
+<section class="stage" id="s"><svg id="c" role="img" aria-label="A digger drawn to scale next to a hole and a person"></svg>
+<div class="top"><span>Hole Numbers digger hire</span><span>Everything here is drawn to scale</span></div>
+<h1>How big is<br>the hole?</h1>
+<div class="info" aria-live="polite"><h2 id="nm"></h2><p id="tx"></p><p class="price" id="pr"></p></div>
+<div class="ctl"><label for="r">Drag the hole, or this</label><input id="r" type="range" min="30" max="660" value="320"></div></section>
+<section class="yard"><h2>Seven ways to make a hole.</h2><table><thead><tr><th>Machine</th><th>Digs to</th><th class="w">Track width</th><th>A day</th></tr></thead><tbody id="tb"></tbody></table></section>
+<footer><span>Hole Numbers is an invented hire firm. Depths are typical for each size.</span><a href="../index.html">Concept by Yash Agarwal</a></footer>
+<script>
+const M=[{n:'A spade',max:.6,k:0,w:'0.2 m',p:'€0',t:'Under knee deep. Do it yourself, and borrow ours.'},
+{n:'0.8 tonne micro',max:1.6,k:.27,w:'0.7 m',p:'€95',t:'Goes through a garden gate and out the other side.'},
+{n:'1.5 tonne mini',max:2.3,k:.37,w:'1.0 m',p:'€120',t:'Drains, patios, the footings of a shed.'},
+{n:'3 tonne mini',max:3.1,k:.49,w:'1.5 m',p:'€165',t:'Septic tanks and proper foundations.'},
+{n:'8 tonne midi',max:4.2,k:.66,w:'2.2 m',p:'€260',t:'A basement, a pond, or a very serious drain.'},
+{n:'14 tonne',max:5.6,k:.87,w:'2.5 m',p:'€340',t:'Comes on a low loader. Tell the neighbours.'},
+{n:'22 tonne',max:6.6,k:1,w:'3.0 m',p:'€430',t:'If you need this one, ring us before you dig.'}];
+const c=document.getElementById('c'),s=document.getElementById('s'),r=document.getElementById('r'),$=i=>document.getElementById(i);
+const W='#fff',K='#2a120a',G='#ffb79c';
+// machine in metres, origin = turret centre on the ground, y up is negative
+function digger(k,tx,ty){const p=(a)=>a.map(([x,y])=>`${(x*k).toFixed(3)},${(-y*k).toFixed(3)}`).join(' ');
+ const P=[.55,1.85],A=5.7,B=3.1;let dx=tx/k-P[0],dy=-ty/k-P[1],D=Math.min(A+B-.05,Math.hypot(dx,dy)),an=Math.atan2(dy,dx);
+ const q=Math.acos((A*A+D*D-B*B)/(2*A*D)),a1=an+q,E=[P[0]+A*Math.cos(a1),P[1]+A*Math.sin(a1)],T=[P[0]+D*Math.cos(an),P[1]+D*Math.sin(an)];
+ const u=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
+ const b=u(P,E),nn=[-b[1],b[0]],at=(o,v,m,t,w)=>[o[0]+v[0]*t+m[0]*w,o[1]+v[1]*t+m[1]*w];
+ const boom=[at(P,b,nn,-.1,-.3),at(P,b,nn,-.1,.3),at(P,b,nn,A*.42,1.15),at(P,b,nn,A,.22),at(P,b,nn,A,-.24),at(P,b,nn,A*.46,.4)];
+ const sv=u(E,T),sn=[-sv[1],sv[0]];const stick=[at(E,sv,sn,-.75,.12),at(E,sv,sn,-.1,.36),at(E,sv,sn,B,.15),at(E,sv,sn,B,-.15),at(E,sv,sn,0,-.32)];
+ const line=(a,z,w,col)=>`<line x1="${a[0]*k}" y1="${-a[1]*k}" x2="${z[0]*k}" y2="${-z[1]*k}" stroke="${col}" stroke-width="${w*k}" stroke-linecap="round"/>`;
+ const mid=at(P,b,nn,A*.44,.75),bt=[T[0]*k,-T[1]*k];
+ return`<g>
+ <rect x="${-2.2*k}" y="${-.98*k}" width="${4.4*k}" height="${.98*k}" rx="${.49*k}" fill="${K}"/>
+ ${[-1.7,-.85,0,.85,1.7].map(x=>`<circle cx="${x*k}" cy="${-.49*k}" r="${(Math.abs(x)>1?.3:.17)*k}" fill="none" stroke="#ff5b22" stroke-width="${.07*k}"/>`).join('')}
+ <rect x="${-.7*k}" y="${-1.25*k}" width="${1.4*k}" height="${.3*k}" fill="${K}"/>
+ <path d="M${-2.75*k} ${-1.2*k}h${3.4*k}v${-1.15*k}h${-2.7*k}q${-.75*k} 0 ${-.75*k} ${.7*k}z" fill="${W}"/>
+ <path d="M${-2.75*k} ${-1.2*k}h${1*k}v${-.55*k}h${-1*k}z" fill="${G}"/>
+ ${line([.95,1.35],at(P,b,nn,A*.4,.5),.2,K)}
+ <polygon points="${p(boom)}" fill="${W}" stroke="${W}" stroke-width="${.12*k}" stroke-linejoin="round"/>
+ ${line(mid,at(E,sv,sn,-.7,.1),.17,K)}
+ <polygon points="${p(stick)}" fill="${W}" stroke="${K}" stroke-width="${.05*k}" stroke-linejoin="round"/>
+ ${line(at(E,sv,sn,.3,.42),at(T,sv,sn,-.55,.3),.14,K)}
+ <circle cx="${E[0]*k}" cy="${-E[1]*k}" r="${.13*k}" fill="${K}"/>
+ <path d="M${-.35*k} ${-1.2*k}h${1.35*k}v${-.95*k}l${-.28*k} ${-.85*k}h${-1.07*k}z" fill="${W}"/>
+ <path d="M${-.2*k} ${-1.75*k}h${1.03*k}v${-.38*k}l${-.22*k} ${-.7*k}h${-.81*k}z" fill="${K}"/>
+ <g transform="translate(${bt}) rotate(${-(Math.atan2(sv[1],sv[0])*180/Math.PI)-90}) scale(${k})"><path d="M-.34 -.12L.3 -.16C.5 .1 .42 .5 .2 .95L-.98 .82C-1.1 .4 -.8 .02 -.34 -.12z" fill="${K}"/><path d="M-1 .55l-.32 .22l.36 .12z" fill="${W}"/></g></g>`}
+function man(x,dig){return`<g transform="translate(${x} 0)" fill="${K}"><circle cx="0" cy="-1.6" r=".14"/><path d="M-.21 -1.38q.21 -.1 .42 0l.05 .7h-.1l-.03 .68h-.13l0 -.6l0 .6h-.13l-.03 -.68h-.1z"/><path d="M-.17 -1.74a.17 .15 0 0 1 .34 0l.07 .03h-.41z" fill="${W}"/>${dig?`<path d="M.2 -1.25L.62 -.15" stroke="${W}" stroke-width=".05"/><path d="M.53 -.3l.22 -.08l.02 .42q-.1 .02 -.16 -.08z" fill="${W}"/>`:''}</g>`}
+let cur=3.2,shown=3.2,idx=-1,sc=1,gy=0;
+function draw(){const w=s.clientWidth,h=s.clientHeight,mob=w<760;gy=h*(mob?.43:.48);sc=mob?Math.min(w/12.4,(h*.57-215)/7.3):Math.min((h-gy-46)/7,w/17);
+ const d=shown,i=M.findIndex(m=>d<=m.max+.001),m=M[i<0?6:i],k=m.k||.3,hx=mob?w/sc*.72:w/sc*.70,hw=Math.max(.75,2.5*k),X=hx-3.55*k;
+ const ld=hx-hw/2,rd=hx+hw/2,j=(n)=>Math.sin(n*12.9)*.06;
+ let stones='';for(let q=0;q<46;q++){const x=(Math.sin(q*78.2)*.5+.5)*w/sc,y=.5+(Math.sin(q*39.4)*.5+.5)*7,z=.07+.16*(Math.sin(q*11.7)*.5+.5);if((x>ld-.6&&x<rd+.9&&y<d+.6)||(!mob&&x<w/sc*.36)||(mob&&y>6.9))continue;stones+=`<ellipse cx="${x}" cy="${y}" rx="${z*1.4}" ry="${z}" transform="rotate(${q*37} ${x} ${y})" fill="#4a2315"/>`}
+ let tick='';for(let q=1;q<=6;q++)tick+=`<path d="M${rd+.35+.5} ${q}h.35" stroke="#a8654b" stroke-width=".035"/><text x="${rd+1.35}" y="${q+.12}" font-size=".34" fill="#a8654b" font-family="Rethink Sans">${q} m</text>`;
+ const spoil=Math.sqrt(d*hw)*.55;
+ c.setAttribute('viewBox',`0 ${-gy/sc} ${w/sc} ${h/sc}`);
+ c.innerHTML=`<rect x="-1" y="0" width="${w/sc+2}" height="${h/sc}" fill="${K}"/><path d="M${rd+.5} .02q${spoil*.5} ${-spoil*1.15} ${spoil} ${-spoil*1.05}t${spoil*1.2} ${spoil*1.05}z" fill="${K}"/>${stones}
+ <path d="M${ld-.12*d} -.02L${ld+j(1)} ${d*.3}L${ld+.06+j(2)} ${d*.66}L${ld+.1} ${d}H${rd-.08}L${rd+j(4)} ${d*.6}L${rd+.03+j(5)} ${d*.28}L${rd+.1*d} -.02z" fill="#ff5b22"/>${tick}
+ ${m.k?`<g transform="translate(${X} 0)">${digger(k,hx-X+.15*k,d-1.0*k)}</g>`:''}${man(m.k?(mob?X-2.9*k-.35:X-2.9*k-.7):hx-.95,!m.k)}
+ <g transform="translate(${hx} ${d})"><circle r="${mob?.62:.4}" cy="${mob?.75:.5}" fill="#fff"/><path d="M-.1 ${mob?.68:.43}l.1 -.12l.1 .12M-.1 ${mob?.82:.57}l.1 .12l.1 -.12" fill="none" stroke="${K}" stroke-width=".05" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <text x="${rd+(mob?.75:.85)}" y="${Math.max(d+.05,.75)}" font-family="Dela Gothic One" font-size="${mob?1:.95}" fill="#fff" style="paint-order:stroke" stroke="${K}" stroke-width=".25" letter-spacing="-.03">${d.toFixed(1)}</text>`;
+ if(m!==M[idx]){idx=M.indexOf(m);$('nm').textContent=m.n;$('tx').textContent=m.t;$('pr').textContent=m.p==='€0'?'€0, bring it back':m.p+' a day'}}
+let raf;function go(){shown+=(cur-shown)*.22;if(Math.abs(cur-shown)<.004)shown=cur;draw();if(shown!==cur)raf=requestAnimationFrame(go);else raf=0}
+function set(d,now){cur=Math.max(.3,Math.min(6.6,d));r.value=cur*100;if(now){shown=cur;draw()}else if(!raf)raf=requestAnimationFrame(go)}
+r.oninput=()=>set(r.value/100);let dn=false;const mv=e=>set((e.clientY-s.getBoundingClientRect().top-gy)/sc-.2);
+s.addEventListener('pointerdown',e=>{if(e.target===r||e.clientY-s.getBoundingClientRect().top<gy)return;dn=true;s.setPointerCapture(e.pointerId);mv(e)});s.addEventListener('pointermove',e=>dn&&mv(e));['pointerup','pointercancel'].forEach(t=>s.addEventListener(t,()=>dn=false));
+addEventListener('resize',draw);window.__set=v=>set(.4+v*6.2,true);
+$('tb').innerHTML=M.map((m,i)=>`<tr data-i="${i}"><td>${m.n}</td><td>${m.max.toFixed(1)} m</td><td class="w">${m.w}</td><td>${m.p}</td></tr>`).join('');
+$('tb').onclick=e=>{const t=e.target.closest('tr');if(t){scrollTo({top:0,behavior:'smooth'});set(M[t.dataset.i].max-.05)}};
+set(3.9,true);document.fonts&&document.fonts.ready.then(draw);
+</script></body></html>

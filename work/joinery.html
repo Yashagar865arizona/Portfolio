@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pin & Tail, a concept site</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gap:1}*{box-sizing:border-box;margin:0}
+body{background:#123d2e;color:#e4f0dd;font:400 19px/1.45 "Schibsted Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.fit{height:220vh}.stick{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.w{position:absolute;font:400 min(24vw,56vh)/.8 "Young Serif",serif;letter-spacing:-.05em;color:#a9d77b}
+.w1{left:36px;bottom:calc(7vh + var(--gap)*46vh)}.w2{right:44px;bottom:7vh}
+.top{position:absolute;left:40px;right:40px;top:28px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+.hint{position:absolute;right:40px;top:28px}
+.say{max-width:1500px;margin:auto;padding:16vh 40px 12vh}
+.say h2{font:400 clamp(42px,7.4vw,124px)/.98 "Young Serif";letter-spacing:-.035em;max-width:10.5em}
+.say p{max-width:27em;margin:5vh 0 0 auto;font-size:clamp(19px,1.6vw,24px)}
+.shot{height:112vh;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.make{max-width:1500px;margin:auto;padding:14vh 40px}
+.make li{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid #4e7a63;padding:20px 0 24px}.make ul{padding:0}
+.make b{font:400 clamp(32px,5vw,78px)/1 "Young Serif";letter-spacing:-.03em}.make span{max-width:17em;text-align:right;color:#b8d0b9}
+footer{padding:28px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:#9dbba4;font-size:17px}footer a{color:#fff}
+@media(max-width:760px){.top,.hint{left:20px;right:20px;top:20px}.hint{top:50px}.w{font-size:31vw}.w1{left:16px;bottom:calc(5vh + 25vw + var(--gap)*(64vh - 25vw))}.w2{right:20px;bottom:5vh}.say,.make{padding-left:20px;padding-right:20px}.shot{height:80vh}.make li{display:block}.make span{display:block;text-align:left;margin-top:8px;max-width:none}footer{padding:24px 20px}}
+</style></head><body>
+<section class="fit"><div class="stick"><div class="w w1">Pin</div><div class="w w2">Tail</div><canvas id="c" role="img" aria-label="A walnut and ash dovetail joint sliding together"></canvas><div class="top"><span>Pin &amp; Tail, joiners</span></div><div class="hint">Turn it. Scroll to close it.</div></div></section>
+<section class="say"><h2>It holds because of its shape.</h2><p>No screws and no filler. The tails are cut wider than the gap they came through, so the harder you pull the tighter it sits.</p></section>
+<div class="shot"><img src="../img/stair.webp" alt="A pale ash staircase in a white stone house"></div>
+<section class="make"><ul><li><b>Stairs</b><span>Measured twice, fitted in a day</span></li><li><b>Windows</b><span>New sashes for old openings</span></li><li><b>Doors</b><span>Hung so they close with one finger</span></li><li><b>Anything square</b><span>And plenty that isn't</span></li></ul></section>
+<div class="shot"><img src="../img/bench.webp" alt="A half made window frame on a workbench with chisels"></div>
+<footer><span>Pin &amp; Tail is an invented firm.</span><a href="../index.html">Concept by Yash Agarwal</a></footer>
+<script src="../lib/joinery.js"></script></body></html>
